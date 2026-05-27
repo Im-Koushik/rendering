@@ -1,0 +1,15 @@
+<%- include('_header', { title: 'Lab Store · Products' }) %>
+
+<div class="grid">
+  <% products.forEach((p) => { %>
+    <a class="card" href="/product/<%= p.id %>">
+      <img src="<%= p.image %>" width="800" height="600" alt="<%= p.name %>" loading="lazy">
+      <div class="card-body">
+        <div class="card-name"><%= p.name %></div>
+        <div class="card-price">$<%= p.price.toFixed(2) %></div>
+      </div>
+    </a>
+  <% }) %>
+</div>
+
+<%- include('_footer') %>

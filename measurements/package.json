@@ -1,0 +1,14 @@
+{
+  "name": "rendering-measurements",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "bench": "node bench.mjs",
+    "bench:ttfb": "node ttfb.mjs"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.2"
+  }
+}

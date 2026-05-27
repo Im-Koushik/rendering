@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/products.json';
+
+// getStaticPaths runs ONCE at build time.
+// Astro generates one HTML file per returned path: /product/1/index.html etc.
+// After the build, there's no server — just files served by a CDN.
+export async function getStaticPaths() {
+  return data.products.map((p) => {
+    const reviews = data.reviewsById[p.id] || [];
+    const related = (data.relatedById[p.id] || [])
+      .map((rid) => data.products.find((x) => x.id === rid))
+      .filter(Boolean);
+    return { params: { id: p.id }, props: { product: p, reviews, related } };
+  });
+}
+
+const { product, reviews, related } = Astro.props;
+---
+<Base title={`${product.name} · Lab Store`}>
+  <section class="detail">
+    <div class="hero">
+      <img src={product.image} width="800" height="600" alt={product.name} fetchpriority="high" />
+    </div>
+    <div>
+      <h1>{product.name}</h1>
+      <div class="rating">★ {product.rating} · {product.reviewCount.toLocaleString()} reviews</div>
+      <div class="price">${product.price.toFixed(2)}</div>
+      <!--
+        In PURE SSG there's no client JS. "Add to cart" submits a form OR is
+        upgraded later via Islands (Strategy 8). For now we keep it as a button
+        with no handler to honor the no-JS contract.
+      -->
+      <button class="btn" type="button">Add to cart</button>
+      <div class="section">
+        <p class="description">{product.description}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Reviews</h2>
+    {reviews.length === 0 ? (
+      <p style="color: var(--muted)">No reviews yet.</p>
+    ) : reviews.map((r) => (
+      <div class="review">
+        <div class="review-head">
+          <span class="review-author">{r.author}</span>
+          <span>★ {r.rating} · {r.date}</span>
+        </div>
+        <p style="margin-top: 0.25rem">{r.text}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>Related products</h2>
+    <div class="grid">
+      {related.map((p) => (
+        <a class="card" href={`/product/${p.id}`}>
+          <img src={p.image} width="800" height="600" alt={p.name} loading="lazy" />
+          <div class="card-body">
+            <div class="card-name">{p.name}</div>
+            <div class="card-price">${p.price.toFixed(2)}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

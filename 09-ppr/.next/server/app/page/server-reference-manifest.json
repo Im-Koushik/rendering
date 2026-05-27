@@ -1,0 +1,17 @@
+{
+  "node": {
+    "8047397c300f66095f2e1c501918a7dc6c63b14860": {
+      "workers": {
+        "app/page": {
+          "moduleId": 81527,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "app/page.js"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "app/page.js"
+    }
+  },
+  "edge": {}
+}

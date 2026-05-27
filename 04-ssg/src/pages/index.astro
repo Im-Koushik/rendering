@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/products.json';
+const products = data.products;
+---
+<Base title="Lab Store · Products (SSG)">
+  <div class="grid">
+    {products.map((p) => (
+      <a class="card" href={`/product/${p.id}`}>
+        <img src={p.image} width="800" height="600" alt={p.name} loading="lazy" />
+        <div class="card-body">
+          <div class="card-name">{p.name}</div>
+          <div class="card-price">${p.price.toFixed(2)}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

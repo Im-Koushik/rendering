@@ -1,0 +1,15 @@
+{
+  "name": "rendering-04-ssg",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 3004",
+    "build": "astro build",
+    "preview": "astro preview --port 3004",
+    "start": "astro preview --port 3004"
+  },
+  "dependencies": {
+    "astro": "^4.16.7"
+  }
+}

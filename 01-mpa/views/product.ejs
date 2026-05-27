@@ -1,0 +1,60 @@
+<%- include('_header', { title: product.name + ' · Lab Store' }) %>
+
+<section class="detail">
+  <div class="hero">
+    <!-- fetchpriority=high tells the browser this image is critical for LCP -->
+    <img src="<%= product.image %>" width="800" height="600" alt="<%= product.name %>" fetchpriority="high">
+  </div>
+  <div>
+    <h1><%= product.name %></h1>
+    <div class="rating">★ <%= product.rating %> · <%= product.reviewCount.toLocaleString() %> reviews</div>
+    <div class="price">$<%= product.price.toFixed(2) %></div>
+
+    <!--
+      In a pure MPA, "add to cart" is a form POST that reloads the page.
+      This is the canonical MPA interactivity pattern.
+    -->
+    <form method="post" action="/cart/add">
+      <input type="hidden" name="productId" value="<%= product.id %>">
+      <button class="btn" type="submit">Add to cart</button>
+    </form>
+
+    <div class="section">
+      <p class="description"><%= product.description %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Reviews</h2>
+  <% if (reviews.length === 0) { %>
+    <p style="color: var(--muted)">No reviews yet.</p>
+  <% } else { %>
+    <% reviews.forEach((r) => { %>
+      <div class="review">
+        <div class="review-head">
+          <span class="review-author"><%= r.author %></span>
+          <span>★ <%= r.rating %> · <%= r.date %></span>
+        </div>
+        <p style="margin-top: 0.25rem"><%= r.text %></p>
+      </div>
+    <% }) %>
+  <% } %>
+</section>
+
+<section class="section">
+  <h2>Related products</h2>
+  <div class="grid">
+    <% related.forEach((p) => { %>
+      <a class="card" href="/product/<%= p.id %>">
+        <img src="<%= p.image %>" width="800" height="600" alt="<%= p.name %>" loading="lazy">
+        <div class="card-body">
+          <div class="card-name"><%= p.name %></div>
+          <div class="card-price">$<%= p.price.toFixed(2) %></div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('_footer') %>

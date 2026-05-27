@@ -1,0 +1,1 @@
+import{a8 as f}from"./q-CI4I5Bdz.js";import{m}from"./q-CI4I5Bdz.js";const r=({track:a})=>{const[s,e,v,c]=f();a(()=>c.url.pathname);const o=v.onQVisible$;if(o){const t=new CustomEvent("qvisible");Array.isArray(o)?o.flat(10).forEach(i=>i==null?void 0:i(t,s.value)):o==null||o(t,s.value)}s.value&&(e==null||e(void 0,s.value))};export{m as _hW,r as s_8evxG3XpR2Y};
