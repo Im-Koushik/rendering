@@ -29,6 +29,21 @@ Same data, same UI, every strategy. See `shared/products.json`.
 | 9 | `09-ppr` | Partial Prerendering | Next.js 15 | Static shell + dynamic streamed holes. |
 | 10 | `10-resumability` | Resumability | Qwik | No hydration — serialize state, resume on click. |
 
+## Performance measurements
+
+| Strategy | TTFB | FCP | LCP | TBT | TTI | CLS | Speed Index | HTML | JS |
+|---|---|---|---|---|---|---|---|---|---|
+| MPA | 1512 ms | 2264 ms | 3642 ms | 0 ms | 3642 ms | 0.000 | 3460 ms | 4.0 kB | 0.0 kB |
+| CSR | 1 ms | 1203 ms | 3450 ms | 0 ms | 3450 ms | 0.005 | 1203 ms | 0.8 kB | 53.6 kB |
+| SSR | 1512 ms | 764 ms | 2733 ms | 0 ms | 2733 ms | 0.000 | 2777 ms | 2.9 kB | 83.6 kB |
+| SSG | 2 ms | 756 ms | 2776 ms | 0 ms | 2776 ms | 0.000 | 756 ms | 1.6 kB | 0.0 kB |
+| RSC | 1513 ms | 765 ms | 2757 ms | 1 ms | 2757 ms | 0.000 | 2807 ms | 4.6 kB | 94.9 kB |
+| ISR | 2 ms | 763 ms | 2773 ms | 0 ms | 2773 ms | 0.000 | 763 ms | 2.9 kB | 83.6 kB |
+| Streaming SSR | 111 ms | 762 ms | 2781 ms | 0 ms | 2781 ms | 0.000 | 834 ms | 5.9 kB | 94.9 kB |
+| Islands | 2 ms | 1055 ms | 2909 ms | 0 ms | 2909 ms | 0.000 | 1056 ms | 3.3 kB | 47.2 kB |
+| PPR | 2 ms | 761 ms | 2943 ms | 23 ms | 2943 ms | 0.000 | 761 ms | 6.7 kB | 151.8 kB |
+| Resumability | 1511 ms | 1672 ms | 3004 ms | 0 ms | 3004 ms | 0.000 | 3220 ms | 11.3 kB | 95.7 kB |
+
 ## How to compare
 
 Each strategy runs on a different port. The `measurements/` folder contains Lighthouse runs and a final comparison table.
